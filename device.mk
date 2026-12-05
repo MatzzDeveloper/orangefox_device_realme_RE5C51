@@ -34,8 +34,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 # Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Shipping API level (launched on Android 13, updated to Android 15)
-PRODUCT_SHIPPING_API_LEVEL := 33
+# Shipping API level (capped to 32 for OrangeFox 12.1 manifest compatibility)
+PRODUCT_SHIPPING_API_LEVEL := 32
 
 # Boot control HAL
 PRODUCT_PACKAGES += \
