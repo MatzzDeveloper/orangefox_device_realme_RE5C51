@@ -8,6 +8,8 @@ DEVICE_PATH := device/realme/RE5C51
 
 # For building with minimal manifest
 ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_DUP_RULES := true
 
 # Architecture (Unisoc Tiger T612 / UMS9230)
 TARGET_ARCH := arm64
