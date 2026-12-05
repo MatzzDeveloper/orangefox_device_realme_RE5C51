@@ -1,0 +1,79 @@
+name: Build OrangeFox Recovery (Realme C51s / RMX3765)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fox_branch:
+        description: "OrangeFox branch (default: 12.1)"
+        required: false
+        default: "12.1"
+
+jobs:
+  build:
+    name: Build OrangeFox vendor_boot.img for RE5C51
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout Device Tree
+        uses: actions/checkout@v4
+        with:
+          path: device_tree
+
+      - name: Maximize Free Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost
+          sudo apt-get clean
+          df -h
+
+      - name: Install Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            aria2 bc bison build-essential ccache cpio curl flex \
+            g++-multilib gcc-multilib git gnupg gperf jq \
+            liblz4-tool libncurses5 libsdl1.2-dev libssl-dev \
+            libxml2 libxml2-utils lzop pngcrush python-is-python3 \
+            python3 rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
+          mkdir -p ~/bin
+          curl -s https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
+          chmod a+x ~/bin/repo
+          echo "$HOME/bin" >> $GITHUB_PATH
+          git config --global user.name "OrangeFox Builder"
+          git config --global user.email "builder@localhost"
+
+      - name: Sync OrangeFox Sources
+        run: |
+          git clone --depth=1 https://gitlab.com/OrangeFox/sync.git ~/fox_sync
+          cd ~/fox_sync
+          ./orangefox_sync.sh --branch "${{ github.event.inputs.fox_branch || '12.1' }}" --path ~/fox_build
+
+      - name: Place Device Tree
+        run: |
+          mkdir -p ~/fox_build/device/realme
+          cp -r "${{ github.workspace }}/device_tree" ~/fox_build/device/realme/RE5C51
+
+      - name: Build OrangeFox (vendorbootimage)
+        run: |
+          cd ~/fox_build
+          export ALLOW_MISSING_DEPENDENCIES=true
+          export FOX_BUILD_DEVICE=RE5C51
+          source build/envsetup.sh
+          source device/realme/RE5C51/vendorsetup.sh RE5C51
+          lunch twrp_RE5C51-eng
+          mka -j$(nproc --all) adbd vendorbootimage
+
+      - name: Collect Output Files
+        run: |
+          mkdir -p "${{ github.workspace }}/output"
+          OUT_DIR=~/fox_build/out/target/product/RE5C51
+          cp "$OUT_DIR/vendor_boot.img" "${{ github.workspace }}/output/"
+          cp "$OUT_DIR"/OrangeFox-*.zip "${{ github.workspace }}/output/" 2>/dev/null || true
+          cp "$OUT_DIR"/OrangeFox-*.img "${{ github.workspace }}/output/" 2>/dev/null || true
+          ls -lh "${{ github.workspace }}/output/"
+
+      - name: Upload OrangeFox Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-RMX3765-RE5C51
+          path: output/
+          retention-days: 30

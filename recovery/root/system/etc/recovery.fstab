@@ -1,0 +1,40 @@
+#
+# OrangeFox / TWRP Recovery fstab for Realme C51s (RMX3765 / RE5C51)
+# Based on stock RMX3765 ums9230_hulk fstab
+#
+
+# Logical dynamic partitions (super / group_unisoc)
+system          /system          erofs   ro     wait,logical,first_stage_mount,slotselect
+system          /system          ext4    ro     wait,logical,first_stage_mount,slotselect
+system_ext      /system_ext      erofs   ro     wait,logical,first_stage_mount,slotselect
+system_ext      /system_ext      ext4    ro     wait,logical,first_stage_mount,slotselect
+vendor          /vendor          erofs   ro     wait,logical,first_stage_mount,slotselect
+vendor          /vendor          ext4    ro     wait,logical,first_stage_mount,slotselect
+product         /product         erofs   ro     wait,logical,first_stage_mount,slotselect
+product         /product         ext4    ro     wait,logical,first_stage_mount,slotselect
+odm             /odm             erofs   ro     wait,logical,first_stage_mount,slotselect
+odm             /odm             ext4    ro     wait,logical,first_stage_mount,slotselect
+vendor_dlkm     /vendor_dlkm     erofs   ro     wait,logical,first_stage_mount,slotselect
+system_dlkm     /system_dlkm     erofs   ro     wait,logical,first_stage_mount,slotselect
+
+# Metadata & Userdata
+/dev/block/by-name/metadata      /metadata      f2fs    noatime,nosuid,nodev    wait,formattable,first_stage_mount,check
+/dev/block/by-name/userdata      /data          f2fs    noatime,nosuid,nodev,discard,inlinecrypt,fsync_mode=nobarrier    latemount,wait,quota,check,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,reservedsize=128M,checkpoint=fs,formattable
+/dev/block/by-name/cache         /cache         f2fs    noatime,nosuid,nodev,discard    wait,check,formattable
+
+# Boot & Firmware Partitions (flashable/backupable in OrangeFox)
+/dev/block/by-name/boot          /boot          emmc    defaults    flags=display="Boot";backup=1;flashimg=1;slotselect
+/dev/block/by-name/vendor_boot   /vendor_boot   emmc    defaults    flags=display="Vendor Boot (Recovery)";backup=1;flashimg=1;slotselect
+/dev/block/by-name/init_boot     /init_boot     emmc    defaults    flags=display="Init Boot";backup=1;flashimg=1;slotselect
+/dev/block/by-name/dtb           /dtb           emmc    defaults    flags=display="DTB";backup=1;flashimg=1;slotselect
+/dev/block/by-name/dtbo          /dtbo          emmc    defaults    flags=display="DTBO";backup=1;flashimg=1;slotselect
+/dev/block/by-name/vbmeta        /vbmeta        emmc    defaults    flags=display="VBMeta";backup=1;flashimg=1;slotselect
+/dev/block/by-name/vbmeta_system /vbmeta_system emmc    defaults    flags=display="VBMeta System";backup=1;flashimg=1;slotselect
+/dev/block/by-name/vbmeta_vendor /vbmeta_vendor emmc    defaults    flags=display="VBMeta Vendor";backup=1;flashimg=1;slotselect
+/dev/block/by-name/misc          /misc          emmc    defaults    flags=display="Misc"
+/dev/block/by-name/persist       /persist       ext4    defaults    flags=display="Persist";backup=1
+/dev/block/by-name/prodnv        /prodnv        ext4    defaults    flags=display="ProdNV";backup=1
+
+# Removable Storage
+/devices/platform/soc/soc:ap-*/*.sdio/mmc_host/mmc1/mmc1:*/block/mmcblk1   /external_sd   vfat   defaults   flags=display="MicroSD";storage;wipeingui;removable
+/devices/platform/soc/soc:*/*.usb/musb-hdrc.*.auto/usb*                    /usb_otg       vfat   defaults   flags=display="USB-OTG";storage;wipeingui;removable
