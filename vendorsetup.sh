@@ -9,8 +9,7 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ] || echo "${BASH
     export LC_ALL="C"
     export ALLOW_MISSING_DEPENDENCIES=true
 
-    # Device & A/B settings
-    export FOX_AB_DEVICE=1
+    # Device & Virtual A/B settings (recovery in vendor_boot)
     export FOX_VIRTUAL_AB_DEVICE=1
     export OF_AB_DEVICE_WITH_RECOVERY_PARTITION=0
     export FOX_RECOVERY_VENDOR_BOOT_PARTITION="/dev/block/by-name/vendor_boot"
@@ -26,7 +25,7 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ] || echo "${BASH
     export OF_HIDE_NOTCH=1
     export OF_ALLOW_DISABLE_NAVBAR=0
 
-    # Flashlight / LED (disable if path unverified)
+    # Flashlight / LED (disable until sysfs path verified)
     export OF_FLASHLIGHT_ENABLE=0
 
     # Features & Tools
@@ -40,20 +39,13 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ] || echo "${BASH
     export FOX_DELETE_AROMAFM=1
 
     # AVB & Treble
-    export OF_SUPPORT_VBMETA_AVB2_PATCHING=1
-    export OF_PATCH_AVB20=1
     export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
-    export OF_NO_MIUI_PATCH_WARNING=1
-    export OF_DONT_PATCH_ENCRYPTED_DEVICE=1
     export OF_SKIP_MULTIUSER_FOLDERS_BACKUP=1
 
     # Build info
-    export OF_MAINTAINER="Community"
-    export FOX_VERSION="R11.1_1"
+    export OF_MAINTAINER="MatzzDeveloper"
+    export FOX_MAINTAINER_PATCH_VERSION="1"
     export FOX_BUILD_TYPE="Unofficial"
     export FOX_VARIANT="A15"
-
-    # Avoid build errors on minimal manifest
-    export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
     export OF_QUICK_BACKUP_LIST="/boot;/vendor_boot;/init_boot;/dtbo;/vbmeta;"
 fi
