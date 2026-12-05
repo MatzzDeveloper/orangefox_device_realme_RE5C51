@@ -50,7 +50,6 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
 # Recovery in vendor_boot (no dedicated recovery partition)
-BOARD_USES_RECOVERY_AS_BOOT := false
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
 BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
@@ -71,8 +70,7 @@ BOARD_GROUP_UNISOC_PARTITION_LIST := \
     vendor \
     product \
     odm \
-    vendor_dlkm \
-    system_dlkm
+    vendor_dlkm
 
 # Filesystems
 TARGET_USERIMAGES_USE_EXT4 := true
