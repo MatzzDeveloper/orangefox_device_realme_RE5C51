@@ -11,10 +11,9 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ] || echo "${BASH
 
     # Device & Virtual A/B settings (recovery in vendor_boot)
     export FOX_VIRTUAL_AB_DEVICE=1
-    export OF_AB_DEVICE_WITH_RECOVERY_PARTITION=0
     export FOX_RECOVERY_VENDOR_BOOT_PARTITION="/dev/block/by-name/vendor_boot"
     export FOX_RECOVERY_BOOT_PARTITION="/dev/block/by-name/boot"
-    export OF_TARGET_DEVICES="RE5C51,RMX3765"
+    export FOX_TARGET_DEVICES="RE5C51,RMX3765"
 
     # Display settings (720x1600 IPS LCD, 20:9 aspect ratio)
     export OF_SCREEN_H=1600
