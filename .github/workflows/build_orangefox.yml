@@ -54,12 +54,13 @@ jobs:
 
       - name: Build OrangeFox (vendorbootimage)
         run: |
+          set +e
           cd ~/fox_build
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=RE5C51
           source build/envsetup.sh
-          source device/realme/RE5C51/vendorsetup.sh RE5C51
-          lunch twrp_RE5C51-eng
+          lunch twrp_RE5C51-eng || exit 1
+          set -e
           mka -j$(nproc --all) adbd vendorbootimage
 
       - name: Collect Output Files

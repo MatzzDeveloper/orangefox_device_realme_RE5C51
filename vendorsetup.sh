@@ -4,21 +4,7 @@
 
 FDEVICE="RE5C51"
 
-fox_get_target_device() {
-    local chkdev=$(echo "$BASH_SOURCE" | grep -w "$FDEVICE")
-    if [ -n "$chkdev" ]; then
-        FOX_BUILD_DEVICE="$FDEVICE"
-    else
-        chkdev=$(set | grep BASH_ARGV | grep -w "$FDEVICE")
-        [ -n "$chkdev" ] && FOX_BUILD_DEVICE="$FDEVICE"
-    fi
-}
-
-if [ -z "$1" -a -z "$FOX_BUILD_DEVICE" ]; then
-    fox_get_target_device
-fi
-
-if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
+if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ] || echo "${BASH_SOURCE[0]}" | grep -qw "$FDEVICE"; then
     export TW_DEFAULT_LANGUAGE="en"
     export LC_ALL="C"
     export ALLOW_MISSING_DEPENDENCIES=true
